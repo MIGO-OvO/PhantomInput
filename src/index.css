@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #111214;
+  --bg-surface: #181A1E;
+  --bg-well: #0E0F12;
+  --border-hairline: #262930;
+  --accent: #F97316;
+  --accent-hover: #FB923C;
+  --text-main: #F3F4F6;
+  --text-muted: #8B929E;
+  --ok: #22C55E;
+  --danger: #EF4444;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: "Inter", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+    font-size: 13px;
+  }
+
+  @media (min-width: 1500px) {
+    html { font-size: 14px; }
+  }
+
+  @media (max-width: 1039px) {
+    html { font-size: 12px; }
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-base { background-color: var(--bg-base); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-well { background-color: var(--bg-well); }
+.border-hair { border: 1px solid var(--border-hairline); }
+.text-muted { color: var(--text-muted); }

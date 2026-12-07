@@ -1,0 +1,41 @@
+name: Release Windows NSIS
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm approve-builds --all
+      - run: pnpm build
+      - run: cargo test --workspace
+      - run: pnpm tauri build --bundles nsis
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $dir = "target/release/bundle/nsis"
+          Get-ChildItem $dir -Filter "*-setup.exe" | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)"
+          } | Set-Content -Path "$dir/SHA256SUMS.txt" -Encoding ascii
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/nsis/SHA256SUMS.txt

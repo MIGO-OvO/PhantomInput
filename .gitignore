@@ -1,0 +1,22 @@
+# Rust / Cargo
+/target/
+/src-tauri/target/
+**/*.rs.bk
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# SQLite / Logs
+*.db
+*.db-wal
+*.db-shm
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

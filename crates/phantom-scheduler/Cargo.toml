@@ -1,0 +1,16 @@
+[package]
+name = "phantom-scheduler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+phantom-core = { path = "../phantom-core" }
+phantom-input = { path = "../phantom-input" }
+phantom-window = { path = "../phantom-window" }
+parking_lot.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+windows.workspace = true

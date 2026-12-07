@@ -1,0 +1,66 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = HIDClass
+ClassGuid   = {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider    = %ManufacturerName%
+CatalogFile = PhantomVhf.cat
+DriverVer   = 12/07/2026,1.0.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64.10.0...16299
+
+[Standard.NTamd64.10.0...16299]
+%DeviceName%=PhantomVhf_Install, Root\PhantomVhfHid
+
+[SourceDisksFiles]
+PhantomVhf.dll=1
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[DestinationDirs]
+UMDriverCopy = 12,UMDF
+
+[UMDriverCopy]
+PhantomVhf.dll
+
+[PhantomVhf_Install.NT]
+CopyFiles=UMDriverCopy
+
+[PhantomVhf_Install.NT.HW]
+AddReg=PhantomVhf_HW_AddReg
+
+[PhantomVhf_HW_AddReg]
+HKR,,"LowerFilters",0x00010008,"vhf"
+
+[PhantomVhf_Install.NT.Services]
+AddService=WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+AddService=vhf,0x00000000,vhf_ServiceInstall
+
+[WUDFRD_ServiceInstall]
+DisplayName = "Windows Driver Foundation - User-mode Driver Framework Reflector"
+ServiceType = 1
+StartType   = 3
+ErrorControl = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[vhf_ServiceInstall]
+DisplayName = "Virtual HID Framework Driver"
+ServiceType = 1
+StartType   = 3
+ErrorControl = 1
+ServiceBinary = %12%\drivers\vhf.sys
+
+[PhantomVhf_Install.NT.Wdf]
+UmdfService=PhantomVhf,PhantomVhf_Service
+UmdfServiceOrder=PhantomVhf
+
+[PhantomVhf_Service]
+UmdfLibraryVersion=2.33.0
+ServiceBinary=%12%\UMDF\PhantomVhf.dll
+
+[Strings]
+ManufacturerName="PhantomInput"
+DeviceName="PhantomInput Virtual HID Composite Device"
+DiskName="PhantomInput Virtual HID Installation Disk"

@@ -1,0 +1,13 @@
+[package]
+name = "phantom-input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+phantom-core = { path = "../phantom-core" }
+phantom-window = { path = "../phantom-window" }
+parking_lot.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+windows.workspace = true
